@@ -14,23 +14,20 @@ class DetailScreen extends StatelessWidget {
     // TODO(Step 7): Return a Scaffold with AppBar showing student ID,
     //   displaying `task.title` and `task.status`, and a button to mark done.
     return Scaffold(
-      appBar: AppBar(title: const Text('Task Detail · 67122663')),
+      appBar: AppBar(title: Text('${task.title} · 67122663')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              task.title,
-              style: Theme.of(context).textTheme.headlineSmall,
+            const Spacer(),
+            Center(
+              child: FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Mark Done'),
+              ),
             ),
-            const SizedBox(height: 8),
-            Text('Status: ${task.status}'),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Mark as Done'),
-            ),
+            const Spacer(),
           ],
         ),
       ),
